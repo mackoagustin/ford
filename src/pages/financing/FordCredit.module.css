@@ -50,6 +50,10 @@
     padding-bottom: 60px;
 }
 
+.legalButtonInner {
+    background-color: var(--color-white);
+}
+
 .sliderContainer {
     max-width: 1164px;
     margin: 0 auto;

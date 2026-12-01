@@ -15,7 +15,7 @@ import LegalModal from '../../components/LegalModal/LegalModal';
 
 function FordCredit() {
   const isMobile = useIsMobile();
-  const selectedBanner = bannerData.banners[14]
+  const selectedBanner = bannerData.banners[13]
   const items = financing.credit;
   const finance = financing;
   const leasing = financing.leasing;
@@ -65,9 +65,10 @@ function FordCredit() {
       </div>
 
      
-      <div className={`${styles.legalButton} ${styles.px16}`}>        
+      <div className={`${styles.legalButton} ${styles.px16}`} style={{backgroundColor: 'white !important', color: 'var(--color-primary) !important'}}>        
         <Button
             variant="quarter"
+            className={styles.legalButtonInner}
             onClick={() => setIsLegalModalOpen(true)}
         >
           Mostrar Legales
