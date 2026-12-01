@@ -1,29 +1,259 @@
 {
-    "fordPro" : [
-        {
-        "image": "/img/fordpro/sucursales.png",
-        "title": "Conectividad",
-        "text": "Toda la línea de vehículos comerciales Ford Pro incluye conectividad de fábrica que permite integrar y gestionar datos en un centro de productividad. Esto facilita el monitoreo preventivo mediante diagnósticos remotos precisos, anticipando fallas y agilizando el mantenimiento. Las soluciones ofrecidas mejoran la productividad y reducen costos operativos para los clientes."
-        },
-        {
-        "image": "/img/fordpro/inteligente.png",
-        "title": "Electrificación",
-        "text": "El mundo está experimentando una transformación en dirección a la electrificación y la conectividad. Ford E-Transit, 100% eléctrica, está conectada y equipada con tecnologías avanzadas de cero emisiones y orientado a maximizar la productividad y reducir el costo total de operación de los clientes comerciales."
-        },
-        {
-        "image": "/img/fordpro/financiacion.png",
-        "title": "Financiación",
-        "text": "Puedes comprarlo directo de fábrica a un precio exclusivo desde 2 o 3 vehículos o más. O bien, contamos con una amplia gama de financiamiento.<ul><li><a href='/financiacion'>Ford Credit - Préstamo bancario</a></li><li><a href='/plan-ovalo'>Plan Óvalo</a></li></ul>"
-        },
-        {
-        "image": "/img/fordpro/servicio.png",
-        "title": "Servicio",
-        "text": "Desde Auto Special Ford Posventa te ofrecemos una solución integral para el mantenimiento y necesidades de servicio de tu vehículo. Contamos con Servicio Ford  y Quick Lane, donde nuestro equipo con mano de obra especializada y altamente entrenada te brindará una atención rápida y eficiente. Reservá tu turno online de turnos, Pick up & Delivery y Ford Assistance. Completamos nuestra propuesta con precios competitivos y con beneficios para acompañarte durante toda la experiencia. ¡Con tu empresa todo el camino!"
-        },
-        {
-        "image": "/img/fordpro/vehiculo.png",
-        "title": "Vehiculos",
-        "text": "El portfolio de productos Ford Pro está diseñado para satisfacer una gran variedad de usos y clientes, desde transporte de carga hasta transporte de pasajeros, desde pequeños emprendedores hasta propietarios de grandes flotas. <br>Teniendo en cuenta las necesidades del cliente, trabajamos con empresas modificadoras para desarrollar transformaciones que garanticen el mejor ajuste para tu vehículo. </br>"
-        }
+  "intro": "Ford Pro es la división de vehículos comerciales de Ford: vehículos, financiación, conectividad y posventa pensados para que tu negocio no se detenga.",
+  "finance": {
+    "title": "Elegí cómo financiar",
+    "titleAccent": "tus vehículos",
+    "subtitle": "Tenemos distintas alternativas para pymes, emprendedores y grandes flotas. Un asesor te ayuda a elegir la que mejor se adapta a tu empresa.",
+    "disclaimer": "Las condiciones de financiación están sujetas a aprobación crediticia y a las tasas y plazos vigentes al momento de la operación.",
+    "items": [
+      {
+        "id": "leasing",
+        "title": "Leasing",
+        "text": "Podés financiar hasta el 100% de un vehículo nuevo y usarlo mientras lo pagás.",
+        "cta": "Consultar por leasing",
+        "href": "#contacto",
+        "source": "leasing"
+      },
+      {
+        "id": "prestamo",
+        "title": "Préstamo bancario",
+        "text": "Con un pago inicial, financiás el resto en cuotas fijas, con los plazos y tasas vigentes al momento de la operación.",
+        "cta": "Consultar por financiación",
+        "href": "#contacto",
+        "source": "financiacion"
+      },
+      {
+        "id": "plan-ovalo",
+        "title": "Plan Óvalo",
+        "text": "Un plan de ahorro con aportes mensuales para acceder a tu Ford 0 km.",
+        "cta": "Conocer Plan Óvalo",
+        "href": "/plan-ovalo"
+      }
     ]
+  },
+  "fleet": {
+    "title": "¿Necesitás más de un vehículo?",
+    "subtitle": "Tenemos condiciones especiales para flotas.",
+    "cta": "Consultar condiciones para flotas",
+    "href": "#contacto",
+    "source": "flotas"
+  },
+  "vehiclesSection": {
+    "title": "Vehículos",
+    "titleAccent": "Ford Pro",
+    "subtitle": "Toda la línea Transit y Ranger XL, para carga, reparto, trabajo de campo y traslado de personas."
+  },
+  "vehicleGroups": [
+    {
+      "id": "ranger",
+      "title": "Ranger",
+      "vehicles": [
+        {
+          "id": "ranger_xl_cabina_simple",
+          "slug": "ranger_xl_cabina_simple",
+          "image": "/img/fordpro/vehicles/ranger_xl_cabina_simple.webp",
+          "title": "Ranger XL\nCabina Simple",
+          "text": "Más espacio de caja para cargar herramientas, insumos y equipos.",
+          "technicalSheet": "/pdf/vehicles/nueva_ranger/ficha_tecnica_xl.pdf",
+          "ctaPrimaryText": "Mostrar vehículo",
+          "ctaSecondaryText": "Cotizar"
+        },
+        {
+          "id": "ranger_xl_chasis",
+          "slug": "ranger_xl_cabina_simple",
+          "image": "/img/fordpro/vehicles/ranger_xl _chasis.webp",
+          "title": "Ranger XL\nChasis",
+          "text": "Lista para montar la caja o el equipamiento que necesite tu trabajo.",
+          "technicalSheet": "/pdf/vehicles/nueva_ranger/ficha_tecnica_xl.pdf",
+          "ctaPrimaryText": "Mostrar vehículo",
+          "ctaSecondaryText": "Cotizar"
+        },
+        {
+          "id": "ranger_xl_cabina_doble",
+          "slug": "ranger_xl_cabina_simple",
+          "image": "/img/fordpro/vehicles/ranger_xl_doble_cabina.webp",
+          "title": "Ranger XL\nCabina Doble",
+          "text": "Para mover a tu equipo y tu carga en el mismo vehículo.",
+          "technicalSheet": "/pdf/vehicles/nueva_ranger/ficha_tecnica_xl.pdf",
+          "ctaPrimaryText": "Mostrar vehículo",
+          "ctaSecondaryText": "Cotizar"
+        }
+      ]
+    },
+    {
+      "id": "transit",
+      "title": "Transit",
+      "vehicles": [
+        {
+          "id": "transit_van",
+          "slug": "transit_van",
+          "image": "/img/fordpro/vehicles/transit_van.webp",
+          "title": "Transit Van",
+          "text": "Espacio de carga y eficiencia para el reparto de todos los días.",
+          "technicalSheet": "/pdf/vehicles/nueva_transit_van/ficha_tecnica.pdf",
+          "ctaPrimaryText": "Mostrar vehículo",
+          "ctaSecondaryText": "Cotizar"
+        },
+        {
+          "id": "transit_minibus",
+          "slug": "transit_minibus",
+          "image": "/img/fordpro/vehicles/transit_minibus.webp",
+          "title": "Transit Minibus",
+          "text": "Traslado de personal o pasajeros con confort y transmisión automática.",
+          "technicalSheet": "/pdf/vehicles/nueva_transit_minibus/ficha_tecnica.pdf",
+          "ctaPrimaryText": "Mostrar vehículo",
+          "ctaSecondaryText": "Cotizar"
+        },
+        {
+          "id": "transit_chasis",
+          "slug": "transit_chasis",
+          "image": "/img/fordpro/vehicles/transit_chasis.webp",
+          "title": "Transit Chasis",
+          "text": "Base robusta para carrozar según la necesidad de tu negocio.",
+          "technicalSheet": "/pdf/vehicles/nueva_transit_chasis/ficha_tecnica.pdf",
+          "ctaPrimaryText": "Mostrar vehículo",
+          "ctaSecondaryText": "Cotizar"
+        }
+      ]
+    },
+    {
+      "id": "electricos",
+      "title": "Eléctricos",
+      "vehicles": [
+        {
+          "id": "e_transit_van",
+          "slug": "e_transit_van",
+          "image": "/img/fordpro/vehicles/e_transit_van.webp",
+          "title": "E-Transit Van",
+          "text": "100% eléctrica: menos costo operativo y cero emisiones en la ciudad.",
+          "technicalSheet": "/pdf/vehicles/nueva_e_transit_van/ficha_tecnica.pdf",
+          "ctaPrimaryText": "Mostrar vehículo",
+          "ctaSecondaryText": "Cotizar"
+        },
+        {
+          "id": "e_transit_chasis",
+          "slug": "transit_e_chasis",
+          "image": "/img/fordpro/vehicles/e_transit_chasis.webp",
+          "title": "E-Transit Chasis",
+          "text": "La versatilidad de la Transit Chasis, 100% eléctrica.",
+          "technicalSheet": "/pdf/vehicles/e_transit_van/ficha_tecnica.pdf",
+          "ctaPrimaryText": "Mostrar vehículo",
+          "ctaSecondaryText": "Cotizar"
+        }
+      ]
+    }
+  ],
+  "rubros": {
+    "title": "Soluciones para",
+    "titleAccent": "tu rubro",
+    "items": [
+      {
+        "id": "campo-agro",
+        "image": "/img/fordpro/vehicles/campo_agro.webp",
+        "imageAlt": "Ford Ranger XL trabajando en el campo",
+        "title": "Campo y agro",
+        "text": "Ranger XL en sus tres versiones para el trabajo rural: robustez para cualquier camino, capacidad de carga y un service que acompaña a tu flota. Gestioná la compra desde la ciudad con un asesor dedicado.",
+        "models": "Ranger XL Cabina Simple · Chasis · Doble Cabina",
+        "cta": "Cotizar para mi campo",
+        "href": "#contacto",
+        "source": "agro"
+      },
+      {
+        "id": "logistica-reparto",
+        "image": "/img/fordpro/vehicles/logistica_reparto.webp",
+        "imageAlt": "Ford Transit Van en reparto urbano",
+        "title": "Logística y reparto",
+        "text": "Transit Van y Chasis para mover tu mercadería con menor costo operativo y menos tiempo fuera de servicio, gracias al mantenimiento programado y la conectividad de fábrica.",
+        "models": "Transit Van · Transit Chasis · E-Transit",
+        "cta": "Cotizar para mi empresa",
+        "href": "#contacto",
+        "source": "logistica"
+      }
+    ]
+  },
+  "posventa": {
+    "title": "Posventa pensada para tu flota",
+    "subtitle": "Tu vehículo trabaja todos los días. Por eso te acompañamos después de la compra.",
+    "cta": "Consultar por service para flotas",
+    "href": "#contacto",
+    "source": "posventa",
+    "items": [
+      {
+        "number": "1",
+        "title": "Mantenimiento programado",
+        "text": "Planificamos los services para que tu flota pare lo menos posible."
+      },
+      {
+        "number": "2",
+        "title": "Turnos prioritarios",
+        "text": "Agenda preferencial para clientes de flotas."
+      },
+      {
+        "number": "3",
+        "title": "Descuentos especiales",
+        "text": "Beneficios en posventa para clientes de flotas."
+      },
+      {
+        "number": "4",
+        "title": "Atención personalizada",
+        "text": "Un asesor que conoce tu flota y tu negocio."
+      },
+      {
+        "number": "5",
+        "title": "Asesoramiento técnico",
+        "text": "Te ayudamos a elegir el vehículo y el equipamiento para cada uso."
+      },
+      {
+        "number": "6",
+        "title": "Conectividad de fábrica",
+        "text": "Diagnóstico remoto y alertas preventivas para anticiparte a las fallas."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "¿Qué vehículos incluye Ford Pro?",
+      "answer": "Ford Pro incluye toda la línea Transit (Van, Minibus, Chasis y las versiones eléctricas E-Transit) y la Ranger XL en sus versiones Cabina Simple, Chasis y Doble Cabina."
+    },
+    {
+      "question": "¿Qué opciones de financiación tienen para empresas?",
+      "answer": "Podés elegir entre leasing, préstamo bancario y Plan Óvalo. Las condiciones dependen de la aprobación crediticia y de las tasas y plazos vigentes al momento de la operación. Un asesor te ayuda a elegir la mejor alternativa."
+    },
+    {
+      "question": "¿Qué es el leasing y en qué se diferencia de un préstamo?",
+      "answer": "Con el leasing podés financiar hasta el 100% de un vehículo nuevo y usarlo mientras lo pagás. Con el préstamo bancario hacés un pago inicial y financiás el resto en cuotas fijas."
+    },
+    {
+      "question": "¿Qué necesito para pedir un leasing o un préstamo?",
+      "answer": "La documentación depende del tipo de empresa y de la entidad que otorga la financiación. Completá el formulario y un asesor te indica qué necesitás."
+    },
+    {
+      "question": "¿Hay condiciones especiales si compro varias unidades?",
+      "answer": "Sí. Tenemos condiciones especiales para flotas, que varían según el modelo y la disponibilidad. Consultanos y te contamos las vigentes."
+    },
+    {
+      "question": "¿Pueden comprar emprendedores y pymes?",
+      "answer": "Sí. Ford Pro acompaña a clientes comerciales de todos los tamaños, desde emprendedores hasta grandes flotas."
+    },
+    {
+      "question": "¿Qué Ranger me conviene para el campo?",
+      "answer": "La Cabina Simple suma espacio de caja para carga; la Chasis permite montar la caja o el equipamiento que necesites; y la Doble Cabina combina carga con traslado del equipo de trabajo. Un asesor te ayuda a elegir según el uso."
+    },
+    {
+      "question": "¿Puedo carrozar la Ranger Chasis o la Transit Chasis?",
+      "answer": "Sí. Las versiones chasis están pensadas para montar cajas, furgones o equipamiento específico. Te asesoramos según lo que necesite tu negocio."
+    },
+    {
+      "question": "¿Cómo funciona el service para flotas?",
+      "answer": "Ofrecemos mantenimiento programado, turnos prioritarios, descuentos especiales para clientes de flotas, atención personalizada y asesoramiento técnico."
+    },
+    {
+      "question": "¿Qué es la conectividad Ford Pro?",
+      "answer": "Los vehículos Ford Pro vienen con conectividad de fábrica. Permite monitorear la flota, recibir diagnósticos remotos y anticiparse a fallas para agilizar el mantenimiento."
+    },
+    {
+      "question": "¿Dónde veo las fichas técnicas?",
+      "answer": "En cada modelo encontrás el link a la ficha técnica oficial de Ford Argentina."
+    }
+  ]
 }

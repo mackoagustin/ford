@@ -1,61 +1,66 @@
-/* FordProVehicleCard.css */
 .card {
   width: 100%;
-  width: 305px;
-  max-width: 405px;
-  height: 474px;
-  max-width: 444px;
-  overflow: hidden;
+  height: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding-bottom: 40px;
-  gap: 24px;
+  align-items: center;
+  gap: 32px;
+  background-color: var(--color-neutral-100);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
 }
 
 .image {
-  height: auto;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
+}
+
+.title,
+.text {
+  margin: 0;
   width: 100%;
 }
 
-.info {
-  padding-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  height: 130px;
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-secondary);
 }
 
 .buttonWrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
 }
 
-@media (min-width: 768px) {
-  .card {
-    width: 373px;
-    max-height: 510px;
-    display: flex;       
-    flex-direction: column;      
-    padding-bottom: 12px;
-  }
+.sheetBtn {
+  align-self: center;
+  width: auto;
+  background-color: transparent;
+}
 
-  .info {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    height: 100px;
-  }
-  
+.quoteBtn {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 
-  .buttonWrapper {
-    display: flex !important;
-    flex-direction: column !important;
-    align-content: center !important;
-    justify-content: center !important;
-    margin: 0 auto;
-  }
-  /* .buttonWrapper > :first-child {
-    margin-left: 34px;
-  } */
+.title {
+  white-space: pre-line;
 }

@@ -86,7 +86,7 @@ function Home() {
         {isMobile ? (
            <div className={`${styles["pt-42"]} ${styles["px-16"]} ${styles.wraperButton}`}>
            <Button 
-             variant="sixth" 
+             variant="quarter" 
              href="/postventa/servicios">
                Mostrar todos
                <svg
@@ -109,7 +109,7 @@ function Home() {
         ) : (
           <div className={`${styles["pt-42"]} ${styles["px-16"]} ${styles.wraperButton}`}>
           <Button 
-            variant="sixth" 
+            variant="quarter" 
             href="/postventa/servicios">
               Mostrar todos
               <svg

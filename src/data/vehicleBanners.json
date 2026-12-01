@@ -56,6 +56,16 @@
       "ctaTextSecond": "Solicitar cotización",
       "ctaLinkSecond": "modal"
     },
+      "ranger_xl_cabina_simple": {
+      "image": "/img/vehicles/ranger_xl_cabina_simple/ranger_xl_banner.webp",
+      "image_mobile": "/img/vehicles/ranger_xl_cabina_simple/ranger_xl_banner_mobile.webp",
+      "title": "Ranger XL",
+      "description": "Ranger XL Cabina Simple",
+      "ctaText": "",
+      "ctaLink": "",
+      "ctaTextSecond": "Solicitar cotización",
+      "ctaLinkSecond": "modal"
+    },
       "ranger_raptor": {
       "image": "/img/vehicles/ranger_raptor/ranger_raptor_banner.png",
       "title": "Ranger Raptor",

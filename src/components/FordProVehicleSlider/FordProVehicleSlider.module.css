@@ -1,51 +1,69 @@
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.groupTitle {
+  margin: 0;
+  color: var(--color-dark);
+}
+
 .wraperSwiper {
-    padding-top: 42px;
-    margin-left: 16px;
+  width: 100%;
+  padding-bottom: 48px;
+}
+
+.wraperSwiper :global(.swiper-pagination) {
+  position: relative;
+  bottom: auto;
+  margin-top: 16px;
+}
+
+.wraperSwiper :global(.swiper-wrapper) {
+  align-items: stretch;
+}
+
+.slide {
+  height: auto;
+  display: flex;
 }
 
 .flex {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 24px;
+  align-items: stretch;
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
 }
 
-.flexStart {
-  justify-content: flex-start;
-  gap: 30px;
-}
-
-.spaceBetween {
-  justify-content: space-between;
-}
-
-.wraperSwiper {
-  padding: 16px;
-  margin-top: 24px;
-}
-
-@media (min-width: 769px) and (max-width: 1199px) { /* Media query para Tablet */
+@media (min-width: 769px) and (max-width: 1199px) {
   .flex {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablet */
-    gap: 24px; /* Ajustar gap para tablet */
-    margin-top: 24px;
-    padding-left: 0;
-    padding-right: 0;
-    box-sizing: border-box;
-    justify-items: center; /* Centrar items si es necesario */
-  }
-}
-
-@media (min-width: 1200px) { /* Modificado de 769px - Media query para Desktop */
-  .flex {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 columnas en desktop */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
     gap: 32px;
-    margin-top: 24px;
-    padding-left: 0;
-    padding-right: 0;
-    box-sizing: border-box;
-    justify-items: center; /* Centrar items si es necesario */
   }
-} 
+}
+
+@media (min-width: 1200px) {
+  .flex {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .group {
+    gap: 24px;
+  }
+}

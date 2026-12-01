@@ -104,13 +104,14 @@
 
     /* quarter */
    .quarter {
-    background-color: var(--color-white);
+
     color: var(--color-secondary);
   }
 
   .quarter:hover {
-     background-color: var(--color-secondary);
-    color: var(--color-white);   
+    background-color: none;
+    color: var(--color-primary);
+    text-decoration: underline;   
   }
 
   /* quarter */

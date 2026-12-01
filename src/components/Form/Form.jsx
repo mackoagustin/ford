@@ -19,6 +19,7 @@ const Form = ({
   onlyFordProVehicles = false,
   defaultVehicle = "",
   vehicleTick = 0,
+  leadSource = "",
   customVehicleOptions = null,
   contactFirst = false,
   layout = "default",
@@ -31,6 +32,8 @@ const Form = ({
     cuit: "",
     vehicle: defaultVehicle || "",
     message: "",
+    units: "",
+    leadSource: leadSource || "",
     origen: origen,
     suborigen: suborigen
   });
@@ -41,9 +44,12 @@ const Form = ({
   
   const navigate = useNavigate();
   useEffect(() => {
-    if (!defaultVehicle) return;
-    setFormData((prev) => ({ ...prev, vehicle: defaultVehicle }));
-  }, [defaultVehicle, vehicleTick]);
+    setFormData((prev) => ({
+      ...prev,
+      vehicle: defaultVehicle || "",
+      leadSource: leadSource || "",
+    }));
+  }, [defaultVehicle, vehicleTick, leadSource]);
 
 
   // Función para validar email
@@ -70,7 +76,9 @@ const Form = ({
         return '';
       
       case 'email':
-        if (!value.trim()) return 'El email es requerido';
+        if (!value.trim()) {
+          return layout === "fordPro" ? "" : "El email es requerido";
+        }
         if (!validateEmail(value)) return 'Ingresa un email válido';
         return '';
 
@@ -130,7 +138,20 @@ const Form = ({
     if (validateForm()) {
       console.log("Formulario válido, enviando:", formData);
 
-      const result = await submitForm(formData, false); // false = sin archivos
+      const payload = layout === "fordPro"
+        ? {
+            ...formData,
+            message: [
+              formData.leadSource ? `Origen: ${formData.leadSource}` : "",
+              formData.units ? `Unidades: ${formData.units}` : "",
+              formData.message,
+            ]
+              .filter(Boolean)
+              .join("\n")
+          }
+        : formData;
+
+      const result = await submitForm(payload, false);
       
       if (result.success) {
         const shouldTrackGtmEvent =
@@ -183,6 +204,7 @@ const Form = ({
     ? customVehicleOptions
     : onlyFordProVehicles
     ? [
+        { value: "asesoramiento", label: "Todavía no sé, quiero asesoramiento" },
         { value: "ranger_xl_chasis", label: "Nueva Ranger XL Chasis" },
         { value: "ranger_xl_doble_cabina", label: "Nueva Ranger XL Doble Cabina" },
         { value: "ranger_xl_cabina_simple", label: "Nueva Ranger XL Cabina Simple" },
@@ -196,6 +218,8 @@ const Form = ({
         label: vehicle.title
       }));
 
+  const isFordPro = layout === "fordPro";
+
   const vehicleField = (
     <Select
       label="Vehículo"
@@ -203,7 +227,7 @@ const Form = ({
       value={formData.vehicle}
       onChange={handleChange}
       options={vehicleOptions}
-      placeholder="Seleccioná tu vehículo"
+      placeholder={isFordPro ? "Seleccionar" : "Seleccioná tu vehículo"}
       error={errors.vehicle}
       backgroundColor={backgroundColor}
     />
@@ -215,7 +239,7 @@ const Form = ({
       name="name"
       value={formData.name}
       onChange={handleChange}
-      placeholder="Ingresá nombre y apellido"
+      placeholder={isFordPro ? "Juan Pérez" : "Ingresá nombre y apellido"}
       error={errors.name}
       backgroundColor={backgroundColor}
     />
@@ -223,12 +247,30 @@ const Form = ({
 
   const emailField = (
     <Input
-      label="Email"
+      label={isFordPro ? "Email (opcional)" : "Email"}
       name="email"
       value={formData.email}
       onChange={handleChange}
       placeholder="nombre@mail.com"
       error={errors.email}
+      backgroundColor={backgroundColor}
+    />
+  );
+
+  const unitsField = (
+    <Select
+      label="¿Cuántas unidades necesitás?"
+      name="units"
+      value={formData.units}
+      onChange={handleChange}
+      options={[
+        { value: "1", label: "1" },
+        { value: "2 a 3", label: "2 a 3" },
+        { value: "4 a 10", label: "4 a 10" },
+        { value: "Más de 10", label: "Más de 10" },
+      ]}
+      placeholder="Seleccionar"
+      error={errors.units}
       backgroundColor={backgroundColor}
     />
   );
@@ -245,7 +287,35 @@ const Form = ({
     />
   );
 
+  const messageField = (
+    <Textarea
+      label={isFordPro ? "" : "Mensaje (opcional)"}
+      name="message"
+      value={formData.message}
+      onChange={handleChange}
+      placeholder="Escribí tu mensaje"
+      error={errors.message}
+      backgroundColor={backgroundColor}
+    />
+  );
+
   const renderDesktopFields = () => {
+    if (isFordPro) {
+      return (
+        <>
+          <div className={style.wraperInput}>
+            {nameField}
+            {phoneField}
+            {emailField}
+          </div>
+          <div className={style.wraperInput}>
+            {vehicleField}
+            {unitsField}
+          </div>
+        </>
+      );
+    }
+
     if (layout === "dosColumnas") {
       return (
         <>
@@ -293,10 +363,18 @@ const Form = ({
  return isMobile ? (
     <form 
       onSubmit={handleSubmit} 
-      className={style["form-wraper"]}
+      className={`${style["form-wraper"]} ${isFordPro ? style.fordPro : ""}`}
       style={{ backgroundColor }}
     >
-      {contactFirst ? (
+      {isFordPro ? (
+        <>
+          {nameField}
+          {phoneField}
+          {emailField}
+          {vehicleField}
+          {unitsField}
+        </>
+      ) : contactFirst ? (
         <>
           {nameField}
           {emailField}
@@ -323,17 +401,7 @@ const Form = ({
           />
         )}
      
-     {showMessage && (
-        <Textarea
-          label="Mensaje (opcional)"
-          name="message"
-          value={formData.message}
-          onChange={handleChange}
-          placeholder="Escribí tu mensaje"
-          error={errors.message}
-          backgroundColor={backgroundColor}
-        />
-      )}
+     {showMessage && messageField}
 
       {/* Mostrar errores del backend */}
       {submitError && (
@@ -417,7 +485,7 @@ const Form = ({
   ) : (
     <form  
       onSubmit={handleSubmit} 
-      className={style["form-wraper"]}
+      className={`${style["form-wraper"]} ${isFordPro ? style.fordPro : ""}`}
       style={{ backgroundColor }}
     >
       {renderDesktopFields()}
@@ -436,15 +504,7 @@ const Form = ({
        
        {showMessage && (
           <div className={style.wraperTextarea}>
-            <Textarea
-              label="Mensaje (opcional)"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Escribí tu mensaje"
-              error={errors.message}
-              backgroundColor={backgroundColor}
-            />
+            {messageField}
           </div>
         )}
     

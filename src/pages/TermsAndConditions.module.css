@@ -41,6 +41,13 @@
 .content :global(ul) {
   margin: 0 0 20px;
   padding-left: 24px;
+  list-style: disc;
+}
+
+.content :global(ul li) {
+  list-style: disc;
+  list-style-position: outside;
+  color: var(--color-text);
 }
 
 .content :global(li) {

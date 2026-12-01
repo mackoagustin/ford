@@ -1,189 +1,180 @@
 // src/pages/FordPro.jsx
 import React, { useState } from 'react';
 import BannerFordPro from '../components/BannerFordPro/BannerFordPro';
+import Seo from '../components/Seo/Seo';
 import FordProVehicleSlider from '../components/FordProVehicleSlider/FordProVehicleSlider';
-import FordProSlider from '../components/FordProSlider/FordProSlider';
+import FordProFinanceCard from '../components/FordProFinanceCard/FordProFinanceCard';
+import FordProFleetBanner from '../components/FordProFleetBanner/FordProFleetBanner';
+import FordProRubroCard from '../components/FordProRubroCard/FordProRubroCard';
+import FordProPosventa from '../components/FordProPosventa/FordProPosventa';
+import Accordion from '../components/Accordion/Accordion';
 import style from './FordPro.module.css';
-import useScreenSize from '../hook/useScreenSize';
-import vehicleData from '../data/vehicles.json';
-import fordProtData from '../data/fordPro.json';
-import Chip from '../components/Chip/Chip';
+import fordProData from '../data/fordPro.json';
 import Form from '../components/Form/Form';
 import Footer from '../components/Footer/Footer';
 
 function FordPro() {
-  const screenSize = useScreenSize();
+  const {
+    finance,
+    fleet,
+    vehiclesSection,
+    vehicleGroups,
+    rubros,
+    posventa,
+    faq,
+  } = fordProData;
 
-  const allFordProItems = fordProtData.fordPro;
+  const [lead, setLead] = useState({ source: "", vehicle: "", tick: 0 });
 
-  const [selectedItem, setSelectedItem] = useState(allFordProItems[0].title);
+  const openForm = (source, vehicle = "") => {
+    setLead({ source, vehicle, tick: Date.now() });
+    document.getElementById("contacto")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
-  const displayedItems = allFordProItems.filter(item => item.title === selectedItem);
+  const vehicleOptions = [
+    { value: "asesoramiento", label: "Todavía no sé, quiero asesoramiento" },
+    ...vehicleGroups.flatMap((group) =>
+      group.vehicles.map((vehicle) => ({
+        value: vehicle.id,
+        label: vehicle.title.replace(/\n/g, " "),
+      }))
+    ),
+  ];
 
-  const itemNames = allFordProItems.map(item => item.title);
-
-  const fordProVehicles = vehicleData.vehicles.filter(v => v.fordPro === true);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
 
   return (
-    <div>
-      <BannerFordPro />
+    <div className={style.page}>
+      <Seo
+        title="Ford Pro | Transit y Ranger XL para empresas | Auto Special"
+        description="Vehículos Ford Pro para tu empresa en Auto Special, concesionario oficial Ford. Leasing, financiación y condiciones para flotas. Cotizá Transit y Ranger XL."
+        jsonLd={faqJsonLd}
+      />
+      <BannerFordPro onOpen={openForm} />
+
+      <div className={style.introStrip}>
+        <p className={`body-1-16 text-color-dark text-center ${style.introText}`}>
+          <span className={`text-color-secondary ${style.introBold}`}>Ford Pro</span>
+          <span className={style.introDesktop}>
+            {' '}es la división de vehículos comerciales de Ford:<br />
+            vehículos, financiación, conectividad y posventa pensados para{' '}
+          </span>
+          <span className={style.introMobile}>
+            {' '}es la división de vehículos comerciales de Ford:<br />
+            vehículos, financiación, conectividad<br />
+            y posventa pensados para<br />
+          </span>
+          <span className={style.introBold}>que tu negocio no se detenga</span>
+          <span>.</span>
+        </p>
+      </div>
+
       <div className={style.wraperBody}>
-        <div className={style.contentWrapper}>
-          {screenSize === 'mobile' ? (
-            <>
-            <div className={`${style["pt-60"]} ${style["px-16"]}`}>
-              <h3 className="H3">
-                ¿Qué es <span className="text-color-secondary"> Ford Pro™?</span>
-              </h3>
-              <p className="text-color-neutral-500 subtitle-20">
-                Ford Pro, es la división de vehículos comerciales de Ford. Es un ecosistema que incluye pilares de productos y servicios, diseñados para satisfacer las necesidades del cliente comercial. 
-              </p>
-              <br />
-              <br />
-              <p className="text-color-neutral-500 subtitle-20">
-              Toda la innovación, tecnología y conectividad de Ford Pro ayudarán a acelerar la productividad de tu empresa o comercio y a mantener tu negocio siempre en movimiento.
-              </p>
-            </div>
-
-            {/* <div className={`${style.wraperVideo} ${style["px-16"]}`}>
-              <iframe
-              src="https://www.youtube.com/embed/Gkd5tqGb2EU?si=xXaKq3u39T68RtKm&controls=0"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              style={{
-                width: '100%',
-                height: '100%',
-                maxWidth: '971px',
-                maxHeight: '546px',
-                minWidth: '32px',
-                minHeight: '250px'
-              }}
-              ></iframe>
-            </div> */}
-            </>
-          ) : (
-            <>
-            <div className={`${style["pt-60"]} ${style["px-16"]}`}>
-                  <h3 className={`H3 ${style.textCenter}`}>
-                    ¿Qué es <span className="text-color-secondary"> Ford Pro™?</span>
-                  </h3>
-                  <p className={`text-color-neutral-500 subtitle-20 ${style.textCenter}`}>
-                    Ford Pro, es la división de vehículos comerciales de Ford. Es un ecosistema que incluye pilares de productos y servicios, diseñados para satisfacer las necesidades del cliente comercial. 
-                  </p>
-                  <br />
-                  <br />
-                  <p className={`text-color-neutral-500 subtitle-20 ${style.textCenter}`}>
-                    Toda la innovación, tecnología y conectividad de Ford Pro ayudarán a acelerar la productividad de tu empresa o comercio y a mantener tu negocio siempre en movimiento.
-                  </p>
-              </div>
-
-              {/* <div className={style.wraperVideo}>
-              <iframe
-              src="https://www.youtube.com/embed/Gkd5tqGb2EU?si=xXaKq3u39T68RtKm&controls=0"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              style={{
-                width: '100%',
-                maxWidth: '971px',
-                height: '546px'
-              }}
-              ></iframe>
-            </div> */}
-              </>
-          )}
+        <section id="financiacion" className={`${style.section} ${style["px-16"]}`}>
+          <div className={style.sectionHeader}>
+            <h2 className="H2" style={{paddingBottom: '2px'}}>
+              {finance.title}{' '}
+              <span className="text-color-secondary">{finance.titleAccent}</span>
+            </h2>
+            <p className="body-1-16 text-color-neutral-500">{finance.subtitle}</p>
+          </div>
+          <div className={style.financeGrid}>
+            {finance.items.map((item) => (
+              <FordProFinanceCard key={item.id} data={item} onOpen={openForm} />
+            ))}
+          </div>
+          <p className={`body-1-12 text-color-neutral-600 ${style.disclaimer}`}>{finance.disclaimer}</p>
+        </section>
+       
+        <div className={`${style["px-16"]} ${style.fleetWrap}`}>
+          <FordProFleetBanner data={fleet} onOpen={openForm} />
         </div>
-        
-        <div className={style.wraperForm}  id="formulario-asesoramiento">
-          <h3 className="H3 text-color-dark">
-            ¿Necesitás
-            <span className="text-color-secondary"> asesoramiento?</span>
-          </h3>
-          <p className="body-1-16 text-color-neutral-500">
-            Completá los datos y nos pondremos en contacto a la brevedad.
-          </p>
-          <Form 
-            origen="WEB AUTOSPECIAL" 
-            suborigen="Ford Pro" 
-            showCuit={true}
-            onlyFordProVehicles={true}
-          />
-        </div>
-        
 
-        <div className={style.contentWrapper}>
-          {screenSize === 'mobile' ? (
-            <div className={`${style["pt-60"]} ${style["px-16"]}`}>
-              <h3 className="H3">
-                ¿Cuáles son los
-                <span className="text-color-secondary"> pilares </span>
-                que forman
-                <span className="text-color-secondary"> Ford Pro? </span>
-              </h3>
-              <p className="text-color-neutral-500 subtitle-20">
-              Ford Pro se basa en distintos pilares que acompañan la experiencia del cliente comercial en cada etapa, desde la compra, el uso diario, hasta la renovación de su flota, independientemente del tamaño de la empresa, ya sea que seas un pequeño emprendedor o tengas una gran flota.
-              </p>
-            </div>
-          ) : (
-            <div className={`${style["pt-60"]} ${style["px-16"]}`}>
-              <h3 className={`H3 ${style.textCenter}`}>
-                ¿Cuáles son los
-                <span className="text-color-secondary"> pilares </span>
-                que forman
-                <span className="text-color-secondary"> Ford Pro? </span>
-              </h3>
-              <p className={`text-color-neutral-500 subtitle-20 ${style.textCenter}`}>
-              Ford Pro se basa en distintos pilares que acompañan la experiencia del cliente comercial en cada etapa, desde la compra, el uso diario, hasta la renovación de su flota, independientemente del tamaño de la empresa, ya sea que seas un pequeño emprendedor o tengas una gran flota.
-              </p>
-            </div>
-          )}
-        </div>
+        <section id="modelos" className={`${style.section} ${style["px-16"]}`}>
+          <div className={style.sectionHeader}>
+          <h2 className="H2" style={{paddingBottom: '2px'}}>
+              {vehiclesSection.title}{' '}
+              <span className="text-color-secondary">{vehiclesSection.titleAccent}</span>
+            </h2>
+            <p className="body-1-16 text-color-neutral-500">{vehiclesSection.subtitle}</p>
+          </div>
+          <FordProVehicleSlider groups={vehicleGroups} onOpen={openForm} />
+        </section>
+
+        <section className={`${style.section} ${style["px-16"]}`}>
+          <div className={style.sectionHeader}>
+            <h2 className="H2"style={{paddingBottom: '2px'}}>
+              {rubros.title}{' '}
+              <span className="text-color-secondary">{rubros.titleAccent}</span>
+            </h2>
+          </div>
+          <div className={style.rubroGrid}>
+            {rubros.items.map((item) => (
+              <FordProRubroCard key={item.id} data={item} onOpen={openForm} />
+            ))}
+          </div>
+        </section>
       </div>
       
-      {screenSize === 'mobile' ? (
-        <>
-          <div className={`${style["pt-42"]} ${style["px-16"]} ${style.sliderContainer}`}>
-            <FordProSlider data={allFordProItems} />
-          </div>
-          <div style={{marginTop: '80px', paddingLeft:'16px'}}>
-            <h2 className='H2'>Vehículos <span className='text-color-secondary'>Ford Pro™  <br></br>Ventas Corporativas</span> </h2>
-          </div>
-          <div className={` ${style["px-16"]} ${style.sliderContainer}`}>
-            <FordProVehicleSlider data={fordProVehicles} />
-          </div>
-        </>
-      ) : (
-        <>
-          <div className={`${style["pt-42"]} ${style["px-16"]} ${style.chipContainer} `}>
-            {itemNames.map(name => (
-              <Chip
-                key={name}
-                label={name}
-                active={name === selectedItem}
-                onClick={() => setSelectedItem(name)}
+      <section className={`${style.section} `}>
+      <FordProPosventa data={posventa} onOpen={openForm} />
+      </section>
+     
+
+      <section id="preguntas-frecuentes" className={style.faqSection}>
+        <div className={style.faqInner}>
+          <h2 className="H2">Preguntas frecuentes</h2>
+          <div className={style.wraperAccordion}>
+            {faq.map((item, index) => (
+              <Accordion
+                key={index}
+                question={item.question}
+                answer={item.answer}
+                variant={index === 0 ? 'parent' : 'child'}
               />
             ))}
           </div>
-          <div className={`${style["pt-42"]} ${style["px-16"]} ${style.sliderContainer} ` } >
-            <FordProSlider data={displayedItems} />
-          </div>
+        </div>
+      </section>
 
-          
-          <div className={`${style["pt-42"]} ${style["px-16"]} ${style.sliderContainer}`} >
-          <div className= {style.wraperSection}>
-            <h2 className='H2'>Vehículos <span className='text-color-secondary'>Ford Pro™ | Ventas Corporativas</span> </h2>
-          </div>
-            <FordProVehicleSlider data={fordProVehicles} />
-          </div>
-        </>
-      )}
-      <div style={{marginTop: '80px'}}>
-      <Footer />
+      <div className={style.wraperForm} id="contacto">
+        <div className={style.formHeader}>
+          <h2 className="H2 text-color-dark" style={{paddingBottom: '2px'}}>
+            Hablá con un asesor de
+            <span className="text-color-secondary"> Ford Pro</span>
+          </h2>
+          <p className="body-1-16 text-color-neutral-500">
+            Dejanos tus datos y te contactamos a la brevedad.
+          </p>
+        </div>
+        <Form
+          origen="WEB AUTOSPECIAL"
+          suborigen="Ford Pro"
+          showCuit={false}
+          onlyFordProVehicles={true}
+          layout="fordPro"
+          customVehicleOptions={vehicleOptions}
+          defaultVehicle={lead.vehicle}
+          vehicleTick={lead.tick}
+          leadSource={lead.source}
+          submitText="Enviar consulta"
+        />
       </div>
-      
+
+      <div className={style.footerWrap}>
+        <Footer />
+      </div>
     </div>
   );
 }

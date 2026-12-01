@@ -1,99 +1,188 @@
-.wraperBody {
-    max-width: 972px;
-    margin: 0 auto;
-
+.page {
+  background-color: var(--color-white);
+  width: 100%;
 }
 
-
-
-.sliderContainer {
-    max-width: 1164px;
-    margin: 0 auto;
-    width: 100%;
+.page :is(#inicio, #financiacion, #leasing, #flotas, #modelos, #agro, #logistica, #posventa, #preguntas-frecuentes, #contacto) {
+  scroll-margin-top: 24px;
 }
 
 .px-16 {
-    padding-left: 16px;
-    padding-right: 16px;
-}
-.pt-24 {
-    padding-top: 24px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
-.pt-42{
-    padding-top: 42px;
+.introStrip {
+  background-color: var(--color-neutral-100);
+  padding: 24px 32px;
+  display: flex;
+  justify-content: center;
 }
 
-.pt-60 {
-    padding-top: 60px;
+.introText {
+  width: 100%;
+  max-width: 326px;
+  margin: 0;
 }
 
-.contentWrapper {
-    padding-left: 0;
-    padding-right: 0;
-  
+.introBold {
+  font-weight: 700;
 }
 
-.wraperVideo {
-    margin-top: 50px;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
-    box-sizing: border-box;
-    min-height: 184px;
+.introDesktop {
+  display: none;
+}
+
+.introMobile {
+  display: inline;
+}
+
+.wraperBody {
+  max-width: 1170px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section {
+  padding-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 585px;
+}
+
+.financeGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.disclaimer {
+  margin: 0;
+  max-width: 585px;
+}
+
+.fleetWrap {
+  padding-top: 32px;
+}
+
+.rubroGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.faqSection {
+  background-color: var(--color-neutral-100);
+  padding: 60px 16px;
+}
+
+.faqInner {
+  max-width: 1170px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wraperAccordion {
+  width: 100%;
+}
+
+.wraperForm {
+  background-color: var(--color-neutral-100);
+  padding: 42px 16px;
+  margin: 32px 16px 32px;
+  border-radius: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.formHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formHeader h2,
+.formHeader p {
+  margin: 0;
+  width: 100%;
+}
+
+.footerWrap {
+  margin-top: 0;
+}
+
+@media (min-width: 769px) {
+  .introStrip {
+    padding: 40px 135px;
+  }
+
+  .introText {
+    max-width: 942px;
+  }
+
+  .introDesktop {
+    display: inline;
+  }
+
+  .introMobile {
+    display: none;
+  }
+
+  .section {
+    padding-top: 80px;
+    gap: 32px;
+  }
+
+  .financeGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .fleetWrap {
+    padding-top: 0px;
+  }
+
+  .rubroGrid {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .faqSection {
+    padding: 80px 135px;
   }
 
   .wraperForm {
-    background-color: var( --color-neutral-100);
-    padding: 60px 16px 60px 16px;
-}
-  
+    padding: 42px 32px;
+    max-width: 1170px;
+    margin: 80px auto 0;
+    border-radius: 16px;
+    gap: 42px;
+  }
 
-@media (min-width: 769px) {
+  .footerWrap {
+    margin-top: 80px;
+  }
 
-    
-    .contentWrapper {
-        padding-left: 80px;
-        padding-right: 80px;
-        margin: 0 auto;
-        max-width: 1200px;
+  @media (min-width: 1024px) {
+    .sectionHeader h2 {
+      margin-top: 0;
     }
+  }
 
-    .textCenter {
-        text-align: center;
-    }
 
-    .chipContainer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: center;
-      margin-bottom: 24px;
-      max-width: 1164px;
-      margin-left: auto;
-      margin-right: auto;
-      width: 100%;
-    }
-    .wraperSection {
-     padding-top: 42px;
-    }
-
-    .wraperVideo {
-        margin-top: 50px;
-        display: flex;
-        justify-content: center;
-        width: 100%;
-    }
-
-    .wraperForm {
-        background-color: var( --color-neutral-100);
-        padding: 42px 32px;
-        max-width: 1170px;
-        margin: 0 auto;
-        margin-top: 80px;
-        border-radius: 16px;
-        
-    }
 }

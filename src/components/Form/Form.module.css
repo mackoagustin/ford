@@ -97,3 +97,18 @@
   .wraperTextarea {
     margin-top: 0px;
   }
+
+  .fordPro {
+    padding-top: 0;
+    gap: 32px;
+  }
+
+  .fordPro .buttonWrapper {
+    padding-top: 0;
+  }
+
+  @media (min-width: 769px) {
+    .fordPro {
+      gap: 42px;
+    }
+  }

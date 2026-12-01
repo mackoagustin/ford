@@ -630,11 +630,20 @@
                 },{
                     "id": "XL Cabina Doble",
                     "overrides" : {
-                        "detail": {
-                                "name": "Plata metalizado",
-                                "image": "/img/vehicles/ranger/variants/XLdoble_plata_metalizado.webp",
-                                "imageColor": "/img/vehicles/ranger/colors/plata_metalizado.png"
+                        "detail": [
+                            {
+                            "name": "Plata metalizado",
+                            "image": "/img/vehicles/ranger/variants/XLdoble_plata_metalizado.webp",
+                            "imageColor": "/img/vehicles/ranger/colors/plata_metalizado.png"
+                        },
+                        {
+                            "name": "Blanco oxford",
+                            "image": "/img/vehicles/ranger/variants/XLdoble_blanco_oxford.webp",
+                            "imageColor": "/img/vehicles/ranger/colors/blanco_oxford.png"
                         }
+                    ]
+                               
+                        
                     }
            
                 },
@@ -759,6 +768,128 @@
                     }
                 ]
             }
+        },
+        {
+            "id": "ranger_xl_cabina_simple",
+            "slug": "ranger_xl_cabina_simple",
+            "image": "/img/vehicles/ranger_xl_cabina_simple.webp",
+            "title": "Ranger XL Cabina Simple",
+            "text": "",
+            "ctaPrimaryText": "",
+            "ctaPrimaryLink": "",
+            "ctaSecondaryText": "Solicitar cotización",
+            "ctaSecondaryLink": "",
+            "detailLink": "/vehiculos/Ford-Ranger-XL-Cabina-Simple",
+            "categories": [],
+            "fordPro": false,
+            "isAccesory": true,
+            "technicalSheet": "/pdf/vehicles/nueva_ranger/ficha_tecnica_xl.pdf",
+            "detail": {
+                "mainSection": {
+                    "title": "Disfrutá el camino con el mayor <span>confort.</span>",
+                    "text": ""
+                },
+                "colors": [
+                    {
+                        "name": "Blanco Oxford",
+                        "image": "/img/vehicles/ranger/car_colors/blanco_oxford.webp",
+                        "imageColor": "/img/vehicles/ranger/colors/blanco_oxford.png"
+                    }
+                ],
+                "specifications": [
+                    {
+                        "title": "Motor, Potencia y Torque",
+                        "feature": [
+                            "2.0L Diesel con 170 CV y 405 Nm de torque",
+                            "2.0L Turbo diesel con 170 CV 405 Nm de torque"
+                        ]
+                    },
+                    {
+                        "title": "Tracción",
+                        "feature": [
+                            "4X2 Manual y Automática; 4X4 Manual y Automática"
+                        ]
+                    },
+                    {
+                        "title": "Transmisión",
+                        "feature": [
+                            "Manual de 6 velocidades",
+                            "Automática de 10 velocidades"
+                        ]
+                    }
+                ],
+                "gallery": [
+                "/img/vehicles/ranger_xl_cabina_simple/Exterior_1.webp",
+                    "/img/vehicles/ranger_xl_cabina_simple/Exterior_2.webp",
+                    "/img/vehicles/ranger_xl_cabina_simple/Exterior_3.webp",
+                    "/img/vehicles/ranger_xl_cabina_simple/Exterior_4.webp",
+                    "/img/vehicles/ranger_xl_cabina_simple/Interior_5.webp",
+                    "/img/vehicles/ranger_xl_cabina_simple/Interior_6.webp",
+                    "/img/vehicles/ranger_xl_cabina_simple/Interior_7.webp",
+                    "/img/vehicles/ranger_xl_cabina_simple/Interior_8.webp"
+                ],
+                "benefits": [
+                    {
+                        "title": "Raza fuerte",
+                        "image": "/img/vehicles/ranger_xl_cabina_simple/benefit_1.webp",
+                        "text": "El ADN Raza Fuerte se siente en su motor 2.0L Turbo Diesel de 170 CV y 405 Nm, acoplado a una caja manual de 6 velocidades."
+                    },
+                    {
+                        "title": "Tecnología inteligente",
+                        "image": "/img/vehicles/ranger_xl_cabina_simple/benefit_2.webp",
+                        "text": "Equipada con pantalla multitáctil de 10” compatible con Apple CarPlay y Android Auto, y un tablero de instrumentos digital de 8” a color."
+                    },
+                    {
+                        "title": "Capacidad de carga",
+                        "image": "/img/vehicles/ranger_xl_cabina_simple/benefit_3.webp",
+                        "text": "Ideal para tu negocio, la versión Cabina Simple cuenta con una capacidad de 1.162 kg y la versión Chasis cuenta con una capacidad de 1.310 kg, para transportar todo tipo de carga."
+                    },
+                    {
+                        "title": "Sentirse protegido",
+                        "image": "/img/vehicles/ranger_xl_cabina_simple/benefit_4.webp",
+                        "text": "Cuenta con 7 Airbags. Airbags frontales, de cortina, laterales y de rodilla (para conductor). Ofrece 5 apoyacabezas regulables en altura, anclajes de seguridad ISOFIX en las plazas traseras y un sistema de frenado post-colisión, con activación automática de balizas, bocina y desbloqueo de puertas."
+                    }
+                ]
+            },
+            "variants": [
+                {
+                    "id": "XL Cabina Doble",
+                    "overrides": {
+                        "detail": [
+                            {
+                                "name": "Plata metalizado",
+                                "image": "/img/vehicles/ranger/variants/XLdoble_plata_metalizado.webp",
+                                "imageColor": "/img/vehicles/ranger/colors/plata_metalizado.png"
+                            },
+                            {
+                                "name": "Blanco oxford",
+                                "image": "/img/vehicles/ranger/variants/XLdoble_blanco_oxford.webp",
+                                "imageColor": "/img/vehicles/ranger/colors/blanco_oxford.png"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "XL Cabina Simple",
+                    "overrides": {
+                        "detail": {
+                            "name": "Blanco oxford",
+                            "image": "/img/vehicles/ranger/variants/XLsimple_blanco_oxford.webp",
+                            "imageColor": "/img/vehicles/ranger/colors/blanco_oxford.png"
+                        }
+                    }
+                },
+                {
+                    "id": "XL Cabina Simple Chasis",
+                    "overrides": {
+                        "detail": {
+                            "name": "Blanco oxford",
+                            "image": "/img/vehicles/ranger/variants/XLchasis_blanco_oxford.webp",
+                            "imageColor": "/img/vehicles/ranger/colors/blanco_oxford.png"
+                        }
+                    }
+                }
+            ]
         },
         {
             "id": "nueva_f150_lariat",
