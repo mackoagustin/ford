@@ -5,6 +5,21 @@ import viteCompression from 'vite-plugin-compression'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
+    {
+      name: 'landing-0km',
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          const url = req.url || '';
+          const q = url.indexOf('?');
+          const path = q === -1 ? url : url.slice(0, q);
+          const search = q === -1 ? '' : url.slice(q);
+          if (path === '/landing/0km' || path === '/landing/0km/') {
+            req.url = '/landing/0km/index.html' + search;
+          }
+          next();
+        });
+      },
+    },
     react(),
     // Compresión Gzip - reduce el tamaño de todos los archivos
     viteCompression({
