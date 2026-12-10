@@ -1,6 +1,6 @@
 # Landing 0 km — archivo final para autospecial.com.ar
 
-**De:** Scroll · **Para:** Juno (Dolores / Agustín) · **Fecha:** 4 de diciembre de 2026
+**De:** Scroll · **Para:** Juno (Dolores / Agustín) · **Fecha:** 4 de diciembre de 2026 (versión indexable)
 
 ## Qué cambió respecto del archivo anterior
 El anterior traía una carpeta con subcarpetas (`fonts/`, `mini/`, `autos/`). Este es **un solo
@@ -12,15 +12,15 @@ Igual que Plan Óvalo, que ya funciona en `/landing/plan-ovalo/`:
 
     landing/0km/index.html     →  https://autospecial.com.ar/landing/0km/
 
-Hoy `https://autospecial.com.ar/landing/0km/` devuelve la app (la home), o sea que el archivo no está en el
-build publicado. Verifiquen después de subir que esa URL muestre "Precio Ford 0km y financiación" en el
-título de la pestaña.
+Al reemplazarlo, verifiquen que `https://autospecial.com.ar/landing/0km/` siga mostrando "Precio Ford 0km y
+financiación" en el título de la pestaña.
 
 ## Qué NO hay que agregarle
 - **GTM:** ya carga `GTM-TBZBC9QL`. Si se suma de nuevo, se cuentan doble las visitas y los leads.
 - **Chat y WhatsApp flotantes:** ya vienen, iguales a los del sitio (widget de Chatealo y botón al
   11 8124-4442). No sumarles los componentes del sitio, para que no se dupliquen.
-- **`noindex`:** es a propósito (landing de pauta, como Plan Óvalo).
+- **Indexación:** desde el 4/12 la página se puede indexar (`index,follow`) y declara su URL canónica
+  `https://autospecial.com.ar/landing/0km/`. Por favor, súmenla al `sitemap.xml` del sitio.
 
 ## Formulario
 Envía `POST /api/contact` con JSON, con los mismos campos que el formulario del sitio:

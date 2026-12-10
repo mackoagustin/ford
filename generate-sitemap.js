@@ -16,6 +16,7 @@ const STATIC_ROUTES = [
   '/vehiculos',
   '/vehiculos/test-drive',
   '/plan-ovalo',
+  '/landing/0km',
   '/financiacion',
   '/financiacion/plan-ovalo/actos-de-adjudicacion',
   '/financiacion/plan-ovalo/resultados-actos-de-adjudicacion',
