@@ -6,15 +6,21 @@ import viteCompression from 'vite-plugin-compression'
 export default defineConfig({
   plugins: [
     {
-      name: 'landing-0km',
+      name: 'landing-static',
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
           const url = req.url || '';
           const q = url.indexOf('?');
           const path = q === -1 ? url : url.slice(0, q);
           const search = q === -1 ? '' : url.slice(q);
-          if (path === '/landing/0km' || path === '/landing/0km/') {
-            req.url = '/landing/0km/index.html' + search;
+          const landings = {
+            '/landing/0km': '/landing/0km/index.html',
+            '/landing/0km/': '/landing/0km/index.html',
+            '/landing/plan-ovalo': '/landing/plan-ovalo/index.html',
+            '/landing/plan-ovalo/': '/landing/plan-ovalo/index.html',
+          };
+          if (landings[path]) {
+            req.url = landings[path] + search;
           }
           next();
         });

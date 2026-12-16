@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plan Óvalo Ford: cuotas desde $264.989 | Auto Special</title>
+<title>Plan Óvalo Ford: cuotas desde $300.323 | Auto Special</title>
 <meta name="description" content="Elegí tu Ford 0km con Plan Óvalo: Territory, Ranger y Transit. Cuotas, bonificaciones y sorteo mensual. Concesionario oficial Ford. Cotizá en 1 minuto.">
 <meta name="robots" content="noindex,nofollow"><!-- Landing de prueba A/B -->
 <meta name="theme-color" content="#00095b">
@@ -53,8 +53,6 @@ p{text-wrap:pretty}
 .btn-block{width:100%}
 .ico{width:20px;height:20px;flex:0 0 auto}
 
-.promo{background:#000;color:#fff;font-size:14px;font-weight:600;text-align:center;padding:9px 14px;line-height:1.3}
-.promo b{font-family:var(--disp);font-size:16px;margin-right:8px}
 header{background:#fff}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px}
 .logo{height:26px;width:auto}
@@ -77,9 +75,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 
 .show{margin-top:24px}
 .stage{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 22px 44px rgba(0,0,0,.38)}
-.pic{position:relative;overflow:hidden;background:#f3f4f6;aspect-ratio:16/9}
-.pic img,.m-img img{position:absolute;max-width:none;width:auto;height:auto;transition:opacity .3s}
-.pic img:not(.ready),.m-img img:not(.ready){opacity:0}
+.pic{position:relative;overflow:hidden;background:#fff;aspect-ratio:16/9}
+.pic img,.m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* la foto de la Transit viene más apaisada y con el vehículo apenas corrido a la izquierda */
+.pic img.van,.m-img img.van{object-fit:contain;transform:translateX(4%)}
 .cap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 16px 16px;color:var(--blue)}
 .cap strong{display:block;font:700 28px/1 var(--disp)}
 .cap span{display:block;font-size:14px;color:var(--mute);text-align:right;line-height:1.2}
@@ -136,8 +135,8 @@ section{padding:52px 0}
 /* PLANES: un bloque por modelo, con foto de estudio y fondo propio */
 .models{background:var(--soft)}
 .model{display:grid;gap:0;margin-bottom:34px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.m-img{position:relative;overflow:hidden;background:#f3f4f6;aspect-ratio:16/10}
-.m-img .tag{position:absolute;left:14px;top:14px;background:var(--blue);color:#fff;font:700 14px var(--body);padding:6px 14px;border-radius:999px}
+.m-img{position:relative;overflow:hidden;background:#fff;aspect-ratio:16/10}
+.m-img .tag{z-index:1;position:absolute;left:14px;top:14px;background:var(--blue);color:#fff;font:700 14px var(--body);padding:6px 14px;border-radius:999px}
 .m-body{padding:22px 20px 22px}
 .m-body h3{font-size:28px;color:var(--blue)}
 .seg{display:flex;gap:6px;margin:14px 0 4px;padding:4px;background:var(--soft);border-radius:999px;width:100%}
@@ -208,7 +207,7 @@ footer a{color:#fff;display:inline-block;padding:10px 0}
 @media (min-width:860px){
   body{padding-bottom:0}
   .hero{padding:30px 0 18px}
-  .pic{aspect-ratio:2.2/1}
+  .pic{aspect-ratio:2/1}
   .hero .wrap{grid-template-columns:1.12fr .88fr;gap:52px;align-items:start}
   .hero .go{display:none}
   .formcard{position:sticky;top:16px}
@@ -231,13 +230,22 @@ footer a{color:#fff;display:inline-block;padding:10px 0}
 /* el globo del chat queda por encima de la barra fija en celular */
 @media (max-width:859px){.woot-widget-bubble{margin-bottom:76px!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky,.pic img,.btn,.tab{transition:none}}
+.wsp{position:fixed;z-index:1000;bottom:20px;left:20px;animation:wsp-in .5s ease-out}
+.wsp-b{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#4dcb5b;box-shadow:0 4px 12px #25d36666;transition:all .3s ease}
+.wsp:hover .wsp-b{transform:scale(1.1);box-shadow:0 6px 20px #25d36699}
+.wsp-b img{width:100%;height:auto}
+.wsp-t{position:absolute;left:70px;top:50%;transform:translateY(-50%);background:#128c7e;color:#fff;padding:8px 12px;border-radius:6px;font:500 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;white-space:nowrap;opacity:0;visibility:hidden;transition:all .3s ease;pointer-events:none}
+.wsp-t::before{content:"";position:absolute;top:50%;left:-12px;transform:translateY(-50%);border:6px solid transparent;border-right-color:#128c7e}
+.wsp:hover .wsp-t,.wsp:focus-visible .wsp-t{opacity:1;visibility:visible}
+@keyframes wsp-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (max-width:859px){.wsp{bottom:90px;left:15px}.wsp-t{display:none}}
+@media (max-width:480px){.wsp{left:10px}}
 </style>
 </head>
 <body>
 
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBZBC9QL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<div class="promo on-dark"><b>Black Month</b><span id="promoShort">Patentamiento bonificado*</span> durante noviembre</div>
 <header>
   <div class="wrap">
     <img class="logo" src="https://www.autospecial.com.ar/img/logo/logo.png" width="420" height="50" alt="Auto Special, concesionario oficial Ford">
@@ -249,17 +257,17 @@ footer a{color:#fff;display:inline-block;padding:10px 0}
 <section class="hero on-dark">
   <div class="wrap">
     <div>
-      <h1>Tu Ford 0km desde <span>$<span id="minCuota">264.989</span></span> por mes</h1>
+      <h1>Tu Ford 0km desde <span>$<span id="minCuota">300.323</span></span> por mes</h1>
       <p class="sub">Elegí Territory, Ranger o Transit con Plan Óvalo, el sistema de ahorro de Ford, y un asesor oficial te arma el plan a tu medida.</p>
       <a class="btn btn-white go" href="#cotizar" data-cta="hero">Cotizar mi plan</a>
       <div class="facts">
-        <div><b id="fCuotas">120</b><span id="fCuotasL">cuotas como máximo</span></div>
-        <div><b id="fBonif">$5.000.000</b><span id="fBonifL">de bonificación*</span></div>
+        <div><b id="fCuotas">84</b><span id="fCuotasL">cuotas como máximo</span></div>
+        <div><b id="fBonif">12</b><span id="fBonifL">cuotas fijas*</span></div>
       </div>
 
       <div class="show" aria-label="Modelos disponibles">
         <div class="stage">
-          <div class="pic"><img id="hImg" src="https://www.autospecial.com.ar/img/vehicles/territory/territory_banner.webp" width="1920" height="800" alt="" fetchpriority="high"></div>
+          <div class="pic"><img id="hImg" src="https://www.autospecial.com.ar/img/plan-ovalo/ranger/territory_sel.webp" width="573" height="499" alt="" fetchpriority="high"></div>
           <div class="cap"><strong id="hName"></strong><span>Cuota desde<b id="hPrice"></b></span></div>
         </div>
         <div class="tabs" id="tabs" role="group" aria-label="Elegí un modelo"></div>
@@ -329,11 +337,10 @@ footer a{color:#fff;display:inline-block;padding:10px 0}
 
 <section class="models" id="planes">
   <div class="wrap">
-    <h2 class="sec-h">Planes vigentes de noviembre</h2>
+    <h2 class="sec-h">Planes vigentes de diciembre</h2>
     <p class="sec-s">Tocá “Cotizar este plan” y el formulario queda cargado con el que elegiste.</p>
     <div id="models"></div>
-    <div class="short" id="short"></div>
-    <p class="legal-note">Las cuotas se ajustan según el valor actual del modelo suscripto. Los precios pueden sufrir modificaciones sin previo aviso. Imágenes no contractuales.</p>
+    <p class="legal-note">El valor publicado es el de la cuota 1 y no incluye impuesto de sello ni seguro del automotor; las cuotas siguientes tienen otro importe. Las cuotas se ajustan según el valor actual del modelo suscripto. Los precios pueden sufrir modificaciones sin previo aviso. Imágenes no contractuales.</p>
   </div>
 </section>
 
@@ -376,15 +383,15 @@ footer a{color:#fff;display:inline-block;padding:10px 0}
   <div class="wrap">
     <p class="f-h">Condiciones y legales</p>
     <p id="legalPromo"></p>
-    <p>Plan Óvalo es un sistema de ahorro previo para fines determinados administrado por Plan Ovalo S.A. de Ahorro para Fines Determinados. Las cuotas informadas son valores de referencia vigentes a noviembre de 2026, se ajustan según el valor del modelo suscripto y pueden sufrir modificaciones sin previo aviso. Imágenes no contractuales. Las condiciones de cada plan (cuotas fijas iniciales, bonificaciones y servicios incluidos) corresponden al modelo indicado.</p>
+    <p>Plan Óvalo es un sistema de ahorro previo para fines determinados administrado por Plan Ovalo S.A. de Ahorro para Fines Determinados. Las cuotas informadas son valores de referencia vigentes a diciembre de 2026, se ajustan según el valor del modelo suscripto y pueden sufrir modificaciones sin previo aviso. Imágenes no contractuales. Las condiciones de cada plan (cuotas fijas iniciales, bonificaciones y servicios incluidos) corresponden al modelo indicado.</p>
     <p>Más información en <a href="https://www.autospecial.com.ar/terminos-legales" target="_blank" rel="noopener">términos legales</a>.</p>
     <p>© Auto Special S.A. · Concesionario oficial Ford.</p>
   </div>
 </footer>
 
+<a class="wsp" id="wsp" href="https://wa.me/5491181244442?text=%C2%A1Hola%21+Quiero+m%C3%A1s+informaci%C3%B3n+sobre+Plan+%C3%93valo.%0Ahttps%3A%2F%2Fautospecial.com.ar%2Flanding%2Fplan-ovalo%2F%3Futm_source%3Dwebsite%26utm_medium%3Dwhatsapp%26utm_campaign%3Dplan-ovalo" target="_blank" rel="noopener noreferrer" data-cta="whatsapp" aria-label="Contactanos por WhatsApp"><span class="wsp-b"><img src="https://www.autospecial.com.ar/img/logo/ws.png" width="64" height="64" alt=""></span><span class="wsp-t">¡Contáctanos por WhatsApp!</span></a>
 <div class="sticky" id="sticky">
   <a class="btn btn-primary" href="#cotizar" data-cta="sticky">Cotizar mi plan</a>
-
 </div>
 
 <script>
@@ -401,9 +408,8 @@ var CONFIG = {
   privacyUrl: 'https://www.autospecial.com.ar/politicas-de-privacidad', // CONFIRMAR URL real
   variante: 'LP-test-D',
   legacyBridge: false,             // true = empuja /formulario-enviado (respaldo del puente de GTM). Apagado: el puente de GTM cuenta solo el POST a /api/contact y se contaría doble
-  promoShort: 'Patentamiento bonificado*',
-  promoLegal: '*Black Month Auto Special: bonificación de los gastos de gestión de patentamiento, vigente durante noviembre de 2026 y sujeta a las condiciones del plan. No incluye sellado, aranceles ni patente.',
-  mesPlanes: 'noviembre de 2026',
+  legalBonif: '*Las 12 cuotas fijas (de la 2 a la 13) aplican a Territory SEL, Ranger XLS V6 4WD y Transit Van TN. Bonificaciones de Plan Óvalo según el plan, vigentes para suscripciones de diciembre de 2026. La bonificación sobre la alícuota aplica de la cuota 1 a la 13. La adjudicación asegurada de Transit requiere presentar un codeudor e integrar el 30% del valor móvil. El primer service bonificado exige retirar la unidad dentro del primer año.',
+  mesPlanes: 'diciembre de 2026',
   // Datos de respaldo que el cliente puede verificar (años como concesionario oficial, sucursales, puntaje de Google).
   // No cargar nada que no esté confirmado por Auto Special.
   prueba: [],
@@ -411,23 +417,20 @@ var CONFIG = {
   fondos: { hero: IMG+'banners/vehicle_detail3.png', como: IMG+'banners/banner_territory.webp', cierre: IMG+'vehicles/ranger/Exterior_1.webp' },
   // f = dónde está el auto dentro de su foto (cx, cy: centro, de 0 a 1) y cuánto acercar (z). Sirve para centrarlo en el marco.
   grupos: [
-    { id:'territory', titulo:'Nueva Territory', corto:'Territory', img:IMG+'vehicles/territory/territory_banner.webp', defecto:'territory-sel', f:{cx:.645,cy:.50,z:1.45} },
-    { id:'ranger',    titulo:'Ranger',          corto:'Ranger',    img:IMG+'vehicles/ranger/ranger_banner.webp',       defecto:'ranger-xl-4x2', f:{cx:.655,cy:.49,z:1} },
-    { id:'transit',   titulo:'Nueva Transit Van', corto:'Transit', img:IMG+'vehicles/transit_van/transit_van_banner.png', defecto:'transit-van-tn', f:{cx:.74,cy:.47,z:1.1} }
+    { id:'territory', titulo:'Nueva Territory', corto:'Territory', defecto:'territory-sel' },
+    { id:'ranger',    titulo:'Ranger',          corto:'Ranger', defecto:'ranger-xls-v6' },
+    { id:'transit',   titulo:'Nueva Transit Van', corto:'Transit', defecto:'transit-van-tn' }
   ],
-  // Valores tomados de autospecial.com.ar/plan-ovalo el 6/11/2026. VALIDAR contra la circular de noviembre antes de pautar.
+  // Circular VM 110/2026 de Plan Óvalo (1/12/2026): cuota 1. hb / hbl = beneficio que muestra el hero.
   planes: [
-    { id:'territory-sel', grupo:'territory', modelo:'Nueva Territory', nombre:'Nueva Territory SEL', version:'SEL', cuota:334297, fin:'70%', cuotas:84, bonif:3000000,
-      destacado:'Más elegido', items:['Cuotas fijas al inicio del plan','Bonificación de $3.000.000'] },
-    { id:'ranger-xl-4x2', grupo:'ranger', modelo:'Ranger', nombre:'Ranger XL 4x2', version:'XL 4x2', cuota:264989, fin:'80%', cuotas:120, bonif:5000000,
-      items:['12 cuotas fijas (de la 2 a la 13)','Bonificación de $5.000.000','Bonificación del primer service'] },
-    { id:'ranger-xls-v6', grupo:'ranger', modelo:'Ranger', nombre:'Ranger XLS V6 4WD', version:'XLS V6 4WD', cuota:351048, fin:'80%', cuotas:120, bonif:5000000,
-      items:['12 cuotas fijas (de la 2 a la 13)','Bonificación de $5.000.000','Bonificación del primer service'] },
-    { id:'transit-van-tn', grupo:'transit', modelo:'Nueva Transit Van', nombre:'Nueva Transit Van Mediana TN', version:'Mediana TN', cuota:638310, fin:'70%', cuotas:84, bonif:5000000,
-      items:['12 cuotas fijas (de la 2 a la 13)','Adjudicación asegurada en la cuota nº 3','Bonificación de $5.000.000','3 primeros servicios de mantenimiento bonificados'] },
-    // Planes cortos: sin foto propia (la del sitio trae el cartel "Plan Empresas", que no se publica)
-    { id:'ranger-xl-4x4-20', modelo:'Ranger', nombre:'Ranger XL 4x4 MT · 20 cuotas', cuota:2710005, fin:'100%', cuotas:20, short:true },
-    { id:'ranger-xl-4x4-10', modelo:'Ranger', nombre:'Ranger XL 4x4 MT · 10 cuotas', cuota:5262181, fin:'100%', cuotas:10, short:true }
+    { id:'territory-sel', destacado:'12 cuotas fijas', img:IMG+'plan-ovalo/ranger/territory_sel.webp', grupo:'territory', modelo:'Nueva Territory', nombre:'Nueva Territory SEL', version:'SEL', cuota:341154, fin:'70%', cuotas:84, hb:'12', hbl:'cuotas fijas',
+      items:['12 cuotas fijas (de la 2 a la 13)','Bonificación del 30% sobre la alícuota (cuotas 1 a 13)'] },
+    { id:'ranger-xls-v6', destacado:'12 cuotas fijas', img:IMG+'plan-ovalo/ranger/ranger_xls_v6_4wd.webp', grupo:'ranger', modelo:'Ranger', nombre:'Ranger XLS V6 4WD', version:'XLS V6 4WD', cuota:368855, fin:'80%', cuotas:120, hb:'12', hbl:'cuotas fijas',
+      items:['12 cuotas fijas (de la 2 a la 13)','Bonificación del 30% sobre la alícuota (cuotas 1 a 13)','1 alícuota bonificada al retirar el vehículo','Primer service bonificado'] },
+    { id:'ranger-xl-4x2', destacado:'15% de bonificación', img:IMG+'plan-ovalo/ranger/ranger_xl_4x2.webp', grupo:'ranger', modelo:'Ranger', nombre:'Ranger XL 4x2', version:'XL 4x2', cuota:300323, fin:'80%', cuotas:120, hb:'15%', hbl:'de bonificación en la alícuota',
+      items:['Bonificación del 15% sobre la alícuota (cuotas 1 a 13)'] },
+    { id:'transit-van-tn', destacado:'12 cuotas fijas', img:IMG+'plan-ovalo/ranger/transit.webp', grupo:'transit', modelo:'Nueva Transit Van', nombre:'Nueva Transit Van Mediana TN', version:'Mediana TN', cuota:677380, fin:'70%', cuotas:84, hb:'12', hbl:'cuotas fijas',
+      items:['12 cuotas fijas (de la 2 a la 13)','Adjudicación asegurada en la cuota nº 3','2 alícuotas bonificadas al retirar el vehículo','3 primeros servicios de mantenimiento bonificados'] },
   ]
 };
 var SIN_DEFINIR = { id:'sin-definir', modelo:'', nombre:'A definir con el asesor', cuota:0, cuotas:0 };
@@ -459,8 +462,7 @@ var TRACK = {};
   var min = Math.min.apply(null, CONFIG.planes.map(function(p){return p.cuota}));
   $('#minCuota').textContent = money(min);
   document.title = 'Plan Óvalo Ford: cuotas desde $'+money(min)+' | Auto Special';
-  $('#promoShort').textContent = CONFIG.promoShort;
-  $('#legalPromo').textContent = CONFIG.promoLegal;
+  $('#legalPromo').textContent = CONFIG.legalBonif;
   $('#priv').href = CONFIG.privacyUrl;
   $('.hero').style.setProperty('--hero-img','url("'+CONFIG.fondos.hero+'")');
   $('#how').style.setProperty('--how-img','url("'+CONFIG.fondos.como+'")');
@@ -484,36 +486,15 @@ function optHTML(p,visible,multi){
     '<ul>'+p.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'+
     '<button class="btn btn-outline btn-block" type="button" data-plan="'+p.id+'">Cotizar este plan</button></div>';
 }
+function claseFoto(p){ return p.grupo==='transit' ? ' class="van"' : ''; }
 $('#models').innerHTML = CONFIG.grupos.map(function(g){
   var ps=CONFIG.planes.filter(function(p){return p.grupo===g.id});
-  var tag=ps.filter(function(p){return p.destacado})[0];
-  return '<article class="model"><div class="m-img"><img data-g="'+g.id+'" src="'+g.img+'" width="1920" height="800" loading="lazy" alt="'+g.titulo+'">'+(tag?'<span class="tag">'+tag.destacado+'</span>':'')+'</div>'+
+  var p0=ps[0];
+  return '<article class="model"><div class="m-img"><img'+claseFoto(p0)+' src="'+p0.img+'" width="573" height="499" loading="lazy" alt="'+p0.nombre+'"><span class="tag">'+p0.destacado+'</span></div>'+
     '<div class="m-body"><h3>'+g.titulo+'</h3>'+
     (ps.length>1?'<div class="seg" role="group" aria-label="Versión de '+g.titulo+'">'+ps.map(function(p,i){return '<button type="button" data-opt="'+p.id+'" aria-pressed="'+(i===0)+'">'+p.version+'</button>'}).join('')+'</div>':'')+
     ps.map(function(p,i){return optHTML(p,i===0,ps.length>1)}).join('')+'</div></article>';
 }).join('');
-
-$('#short').innerHTML = '<div><h3>Planes cortos al 100%</h3><p>Ranger XL 4x4 MT, financiado al 100%. Menos cuotas, cuotas más altas.</p></div><div>'+
-  CONFIG.planes.filter(function(p){return p.short}).map(function(p){
-    return '<div class="srow"><div><b>'+p.cuotas+' cuotas</b><span>Cuota desde $'+money(p.cuota)+'</span></div><button class="btn btn-outline" type="button" data-plan="'+p.id+'">Cotizar</button></div>';
-  }).join('')+'</div>';
-
-/* ---- encuadre: pone el auto en el centro de su marco y cubre todo el marco ---- */
-function fit(img){
-  var c=img.parentElement, W=c.clientWidth, H=c.clientHeight;
-  if(!W||!H||!img.naturalWidth) return;
-  var f=img._f||{cx:.5,cy:.5,z:1}, ar=img.naturalWidth/img.naturalHeight;
-  var h=Math.max(H*f.z, W/ar), w=h*ar;
-  var left=Math.min(0,Math.max(W-w, W/2-f.cx*w)), top=Math.min(0,Math.max(H-h, H/2-f.cy*h));
-  img.style.width=w+'px'; img.style.height=h+'px'; img.style.left=left+'px'; img.style.top=top+'px';
-  img.classList.add('ready');
-}
-function place(img,g){
-  img._f=g.f;
-  if(img.complete&&img.naturalWidth) fit(img); else img.addEventListener('load',function(){fit(img)},{once:true});
-}
-[].forEach.call(document.querySelectorAll('img[data-g]'),function(im){ place(im,grupoById(im.getAttribute('data-g'))); });
-window.addEventListener('resize',function(){ [].forEach.call(document.querySelectorAll('img[data-g], #hImg'),fit); });
 
 /* ---- hero: foto de estudio grande + selector de modelo ---- */
 $('#tabs').innerHTML = CONFIG.grupos.map(function(g){
@@ -521,13 +502,10 @@ $('#tabs').innerHTML = CONFIG.grupos.map(function(g){
 }).join('');
 function showHero(gid,fromUser){
   var g=grupoById(gid), p=planById(g.defecto), im=$('#hImg');
-  im._f=g.f; im.alt=p.nombre;
-  im.onload=function(){ fit(im); };
-  if(im.getAttribute('src')===g.img){ if(im.complete) fit(im); }
-  else { im.classList.remove('ready'); im.src=g.img; }
+  im.alt=p.nombre; im.src=p.img; im.className=p.grupo==='transit'?'van':'';
   $('#hName').textContent=g.titulo; $('#hPrice').textContent='$'+money(p.cuota);
   $('#fCuotas').textContent=p.cuotas; $('#fCuotasL').textContent='cuotas en '+g.corto;
-  $('#fBonif').textContent='$'+money(p.bonif); $('#fBonifL').textContent='de bonificación en '+g.corto+'*';
+  $('#fBonif').textContent=p.hb; $('#fBonifL').textContent=p.hbl+' en '+g.corto+'*';
   [].forEach.call(document.querySelectorAll('.tab'),function(t){ t.setAttribute('aria-pressed', t.getAttribute('data-hero')===gid); });
   if(fromUser){ sel.value=p.id; push({event:'plan_select',plan_id:p.id,origen_click:'hero'}); }
 }
@@ -537,7 +515,8 @@ function modeloDelAviso(){
   var p=new URLSearchParams(location.search);
   var txt=[p.get('modelo'),p.get('utm_term'),p.get('utm_content'),p.get('utm_campaign')].join(' ').toLowerCase();
   if(/xls|v6/.test(txt)) return 'ranger-xls-v6';
-  if(/ranger/.test(txt)) return 'ranger-xl-4x2';
+  if(/4x2|ranger.?xl\b/.test(txt)) return 'ranger-xl-4x2';
+  if(/ranger/.test(txt)) return 'ranger-xls-v6';
   if(/transit/.test(txt)) return 'transit-van-tn';
   if(/territory/.test(txt)) return 'territory-sel';
   return '';
@@ -553,6 +532,8 @@ document.addEventListener('click',function(e){
     var id=o.getAttribute('data-opt'), box=o.closest('.m-body');
     [].forEach.call(box.querySelectorAll('[data-opt]'),function(b){ b.setAttribute('aria-pressed', b===o); });
     [].forEach.call(box.querySelectorAll('[data-opt-box]'),function(d){ d.hidden = d.getAttribute('data-opt-box')!==id; });
+    var v=planById(id), card=box.closest('.model'), foto=card.querySelector('.m-img img');
+    foto.src=v.img; foto.alt=v.nombre; card.querySelector('.tag').textContent=v.destacado;
     return;
   }
   var b=e.target.closest('[data-plan]');
